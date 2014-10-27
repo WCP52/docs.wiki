@@ -28,3 +28,8 @@ Schedule
 Block Diagram
 -------------
 .. image:: https://raw.githubusercontent.com/WCP52/docs/master/diagrams/block_diag.png
+
+
+Context Diagram
+---------------
+.. image :: https://raw.githubusercontent.com/WCP52/docs/master/diagrams/context_diag.png
