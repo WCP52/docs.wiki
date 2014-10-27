@@ -2,6 +2,7 @@ WCP-52: Gain/Phase Analyzer
 ===========================
 
 Budget
+------
 
 ================================= ========= =================== ==================
 Item                              Expended  Estimate to Compl.  Estimate at Compl.
@@ -16,3 +17,9 @@ Enclosure                         $0        $30                 $30
 --------------------------------- --------- ------------------- ------------------
 **Total**                         $0        $400                $400
 ================================= ========= =================== ==================
+
+Schedule
+--------
+
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-fall-large.png
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-spring-large.png
