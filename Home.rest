@@ -23,3 +23,8 @@ Schedule
 
 .. image:: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-fall-large.png
 .. image:: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-spring-large.png
+
+
+Block Diagram
+-------------
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/diagrams/block_diag.png
