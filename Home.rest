@@ -42,6 +42,7 @@ $400
 $400
 
 Schedule
+https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-fall-large.png
 
 
 
