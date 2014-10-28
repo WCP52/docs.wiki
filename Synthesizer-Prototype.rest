@@ -14,3 +14,6 @@ Layer renders: top_, inner2_, inner3_, bottom_
 .. _inner2: https://raw.githubusercontent.com/WCP52/synthesizer/master/pcb/renders/render_lyr2.png
 .. _inner3: https://raw.githubusercontent.com/WCP52/synthesizer/master/pcb/renders/render_lyr3.png
 .. _bottom: https://raw.githubusercontent.com/WCP52/synthesizer/master/pcb/renders/render_lyr4.png
+
+.. image:: https://raw.githubusercontent.com/WCP52/synthesizer/master/pcb/renders/render_3d_small.png
+    :target: https://raw.githubusercontent.com/WCP52/synthesizer/master/pcb/renders/render_3d.png
