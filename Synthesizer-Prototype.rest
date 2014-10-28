@@ -1,0 +1,3 @@
+Our test-signal synthesizer uses the AD9958_ dual DDS synthesizer. In the first iteration of the design, we are building a standalone synthesizer board to hold only this part, allowing us to experiment with the circuit in isolation.
+
+.. _AD9958: http://www.analog.com/en/rfif-components/direct-digital-synthesis-dds/ad9958/products/product.html
