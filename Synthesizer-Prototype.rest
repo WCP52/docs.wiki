@@ -3,7 +3,7 @@ Our test-signal synthesizer uses the AD9958_ dual DDS synthesizer. In the first 
 .. _AD9958: http://www.analog.com/en/rfif-components/direct-digital-synthesis-dds/ad9958/products/product.html
 
 Renders
--------
+=======
 
 .. image:: https://raw.githubusercontent.com/WCP52/synthesizer/master/pcb/renders/render_2l_small.png
     :target: https://raw.githubusercontent.com/WCP52/synthesizer/master/pcb/renders/render_2l.png
@@ -20,3 +20,24 @@ Layer renders: top_, inner2_, inner3_, bottom_
 
 .. image:: https://raw.githubusercontent.com/WCP52/synthesizer/master/pcb/renders/ad9958-dev_small.png
     :target: https://github.com/WCP52/synthesizer/blob/master/pcb/renders/ad9958-dev.pdf?raw=true
+
+Description
+===========
+
+This board provides basic interfacing to the AD9958 dual DDS chip. All digital control signals, with the exception of the modulation control pins (P0..P3, pins 40..43), were connected to a header through 100-ohm series termination / protection resistors. P0..P3 were left fixed due to lack of layout space and the fact that we have no need for them in the prototype.
+
+*In the final build, we plan to interface with the AD9958 through an optional CPLD, allowing end users to experiment with different configurations. Here, P0..P3 will be connected to the CPLD.
+
+Support - Crystal
+-----------------
+
+X1: This crystal provides the reference frequency for the DDS. We selected the ``9C-25.000MEEJ-T`` from TXC, which provides ±10ppm frequency stability from -20°C to 70°C. The load capacitance is 18pF; we used two 15pF load capacitors to allow 3pF as a result of layout capacitance and pin capacitance.
+
+The crystal was placed near the DDS, but as far away as practical from the analog outputs, to avoid coupling.
+
+Support - Power
+---------------
+
+The AD9958 requires two rails, one at 3.3V and one at 1.8V, with a combined current draw at peak around 150mA. We elected to supply the board with one 3.3V supply, protected by a 250mA-I\ :sub:`H` current-limiting thermistor and a reverse-protection Schottky diode. A common 1117-type low dropout regulator provides the 1.8V rail, and a ferrite bead (600 ohms at 100 MHz) provides some isolation for the separate, 1.8V `analog` rail.
+
+The output amplifiers are op-amps, which we are powering using a split +5V/-5V rail. This is provided separately, with 100mA-I\ :sub:`H` current-limiting thermistors.
