@@ -6,7 +6,6 @@ Renders
 -------
 
 .. image:: https://raw.githubusercontent.com/WCP52/synthesizer/master/pcb/renders/render_2l_small.png
-    :scale: 25%
     :target: https://raw.githubusercontent.com/WCP52/synthesizer/master/pcb/renders/render_2l.png
 
 Layer renders: top_, inner2_, inner3_, bottom_
