@@ -17,3 +17,6 @@ Layer renders: top_, inner2_, inner3_, bottom_
 
 .. image:: https://raw.githubusercontent.com/WCP52/synthesizer/master/pcb/renders/render_3d_small.png
     :target: https://raw.githubusercontent.com/WCP52/synthesizer/master/pcb/renders/render_3d.png
+
+.. image:: https://raw.githubusercontent.com/WCP52/synthesizer/master/pcb/renders/ad9958-dev_small.png
+    :target: https://github.com/WCP52/synthesizer/blob/master/pcb/renders/ad9958-dev.pdf?raw=true
