@@ -27,9 +27,12 @@ Enclosure                         $0        $30                 $30
 Schedule
 --------
 
-.. image:: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-fall-large.png
-.. image:: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-spring-large.png
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-fall-small.png
+    :target: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-fall-large.png
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-spring-small.png
+    :target: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-spring-large.png
 
+Click images for expanded view.
 
 Block Diagram
 -------------
