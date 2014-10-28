@@ -45,6 +45,15 @@ The output amplifiers are op-amps, which we are powering using a split +5V/-5V r
 Output from DDS
 ---------------
 
-The AD9958 has a tricky output stage; it is a differential current sink, which expects to be terminated into VDD, and whose output compliance range is 500mV above and below VDD. The intent, according to the datasheet, is to terminate into a center-tapped transformer, but this will restrict the frequency range. Instead, we connected the outputs to differential transmission lines which were referenced to VDD and parallel-terminated to VDD at both ends. This gave a satisfactory voltage range.
+The AD9958 has a tricky output stage; it is a differential current sink, which expects to be terminated into VDD, and whose output compliance range is 500mV above and below VDD. The intent, according to the datasheet, is to terminate into a center-tapped transformer, but this will restrict the frequency range. Instead, we connected the outputs to differential transmission lines (Z0 = 50, Zdiff = 100) which were referenced to VDD and parallel-terminated to VDD at both ends. This gave a satisfactory voltage range.
 
 The AD9958 requires a resistor to set the full-scale output current. Higher currents give larger signals, lowering the requirement on gain-bandwidth product for the final output amplifier; the datasheet recommends not exceeding 10mA, as this will degrade the signal integrity. We elected to use the datasheet example, a 1.91k resistor which sets full-scale to almost exactly 10mA.
+
+Output Amplifier
+----------------
+
+The output signal at this stage is still small, and needs to be shifted to near 0V. It is possible to use a capacitive DC block, but it would be complicated for the wide frequency range. The signal is still small enough to use inexpensive video op amps, so we chose the LMH6714_ (400 MHz bandwidth at low amplitudes, $2.10 in low quantity) current-feedback amplifier for both channels. A differential amplifier was used to convert to single-ended, providing the necessary voltage shift; 360 ohms was selected as the feedback resistance by starting with the datasheet's suggestion and then tweaking the value for an ideal frequency response in simulation. The '50-ohm' termination resistors at that end were adjusted to 53.6 to compensate for the input impedance of this differential amplifier.
+
+.. _LMH6714: http://www.ti.com/product/lmh6714
+
+This amplifier directly drives 50-ohm SMA outputs.
