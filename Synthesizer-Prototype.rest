@@ -57,3 +57,5 @@ The output signal at this stage is still small, and needs to be shifted to near 
 .. _LMH6714: http://www.ti.com/product/lmh6714
 
 This amplifier directly drives 50-ohm SMA outputs.
+
+A slightly better signal purity was achieved in simulation by adding a 2.2k resistor from the op-amps' outputs to the -5V rail. This offsets the positive bias from the 1.8V-terminated transmission line, presenting a symmetric load to the output.
