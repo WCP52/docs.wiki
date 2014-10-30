@@ -24,9 +24,10 @@
    3. Be sure that your development board is plugged in.  Use JTAG21 USB connector to connect the board to your PC.
    4. In the toolbar select **Tools->Device Programming.**
    5. Under **Tool** select *J-Link.*
-   6. Under **Device** select *ATSAM4S16C.* and press **Apply.**
-   7. In the pane on the left, select **Memories.**
-   8. Check the box that says *Erase Flash Before Programming* and click **Program.** Give your device a few seconds to program.
+   6. Under **Device** select *ATSAM4S16C.*
+   7. Under **Interface,** select *JTAG* and press apply.
+   8. In the pane on the left, select **Memories.**
+   9. Check the box that says *Erase Flash Before Programming* and click **Program.** Give your device a few seconds to program.
       1. If everything went well you will see three messages in the bottom pane of this window. *Erasing device... OK, Programming Flash... OK, Verifying Flash... OK*
 4. Now, your program is running on the development board, to view its output, you need to use the terminal from the first step of this description.  From here on, I'll assume that you're using TeraTerm.
    1. Open TeraTerm.
