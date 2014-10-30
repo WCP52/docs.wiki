@@ -25,7 +25,7 @@
    4. In the toolbar select **Tools->Device Programming.**
    5. Under **Tool** select *J-Link.*
    6. Under **Device** select *ATSAM4S16C.*
-   7. Under **Interface,** select *JTAG* and press apply.
+   7. Under **Interface,** select *JTAG* and press **Apply**.
    8. In the pane on the left, select **Memories.**
    9. Check the box that says *Erase Flash Before Programming* and click **Program.** Give your device a few seconds to program.
       1. If everything went well you will see three messages in the bottom pane of this window. *Erasing device... OK, Programming Flash... OK, Verifying Flash... OK*
