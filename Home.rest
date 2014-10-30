@@ -13,7 +13,7 @@ Budget
 ================================= ========= ====== =================== ==================
 Item                              Expended  Actual Estimate to Compl.  Estimate at Compl.
 ================================= ========= ====== =================== ==================
-Synthesizer prototype and parts   $0        $87    $90                 $90
+Synthesizer prototype and parts   $20       $87    $90                 $90
 Input prototype and parts         $0               $40                 $40
 Detector prototype and parts      $0               $50                 $50
 Output amplifier proto. and parts $0               $50                 $50
