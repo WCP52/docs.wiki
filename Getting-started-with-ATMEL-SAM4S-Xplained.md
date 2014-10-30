@@ -21,11 +21,12 @@
       1. From the **Device Family** drop down menu, select *SAM4, 32-bit*.
       2. From the menu on the left, select *Kit*
       3. Expand the list titled **Atmel - Atmel Corp.** Then, expand the list **SAM4S Xplained.**  This provides a list of all the example projects we can load.  Choose *QTouch Method Example Application - SAM4S Xplained,* press **OK** on the dialogue box that appears next and accept the two license agreements.
-   3. In the toolbar select **Tools->Device Programming.**
-   4. Under **Tool** select *J-Link.*
-   5. Under **Device** select *ATSAM4S16C.* and press **Apply.**
-   6. In the pane on the left, select **Memories.**
-   7. Check the box that says *Erase Flash Before Programming* and click **Program.** Give your device a few seconds to program.
+   3. Be sure that your development board is plugged in.  Use JTAG21 USB connector to connect the board to your PC.
+   4. In the toolbar select **Tools->Device Programming.**
+   5. Under **Tool** select *J-Link.*
+   6. Under **Device** select *ATSAM4S16C.* and press **Apply.**
+   7. In the pane on the left, select **Memories.**
+   8. Check the box that says *Erase Flash Before Programming* and click **Program.** Give your device a few seconds to program.
       1. If everything went well you will see three messages in the bottom pane of this window. *Erasing device... OK, Programming Flash... OK, Verifying Flash... OK*
 4. Now, your program is running on the development board, to view its output, you need to use the terminal from the first step of this description.  From here on, I'll assume that you're using TeraTerm.
    1. Open TeraTerm.
