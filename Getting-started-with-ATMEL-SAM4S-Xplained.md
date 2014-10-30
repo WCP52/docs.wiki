@@ -27,9 +27,9 @@
    6. In the pane on the left, select **Memories.**
    7. Check the box that says *Erase Flash Before Programming* and click **Program.** Give your device a few seconds to program.
       1. If everything went well you will see three messages in the bottom pane of this window. *Erasing device... OK, Programming Flash... OK, Verifying Flash... OK*
-4. Now, your programming is running on the development board, to view its output, you need to use the terminal from the first step of this description.  From here on, I'll assume that you're using TeraTerm.
+4. Now, your program is running on the development board, to view its output, you need to use the terminal from the first step of this description.  From here on, I'll assume that you're using TeraTerm.
    1. Open TeraTerm.
-   2. Select the serial port corresponding to your development board (as long as you don't have anything else connected, it will be the only one there) and press *OK*.
+   2. Select the serial port corresponding to your development board (as long as you don't have anything else connected, it will be the only one there) and press **OK**.
    3. In the task bar, go to **Setup->Serial port...** and make sure you're setting match the ones listed here and press **OK**
       1. Baud Rate: 115200
       2. Data: 8 bit
