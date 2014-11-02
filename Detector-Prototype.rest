@@ -36,3 +36,13 @@ Power Supply
 ------------
 
 The AD8310 requires a single rail between 2.7 V and 5.5 V, and draws about 8 mA. We opted to use a 5 V rail, which is likely to be present in the final design. We filtered this using a ferrite bead, and added a 49.9 ohm resistor (already in our bill of materials) to augment the filtering at low frequencies. This will drop approximately 400 mV at the 8 mA operating current, giving a supply voltage of 4.6 V.
+
+Shielding
+---------
+
+To prevent external noise from being injected into the sensitive logarithmic amplifier, we have placed an RF shielding can over most of the circuitry, as seen in the schematic. We used the BMIS-203_ two-piece shield from Laird Technologies:
+
+.. _BMIS-203: http://lairdtech.thomasnet.com/item/board-level-shielding/standard-surface-mount-shields-two-piece/bmis-203
+
+.. image:: http://media.digikey.com/Photos/Laird%20Tech%20Photos/BMI-S-203-F_sml.jpg
+.. image:: http://media.digikey.com/Photos/Laird%20Tech%20Photos/BMI-S-203-C_sml.jpg
