@@ -1,0 +1,21 @@
+To detect the amplitude of the input signals, we are using the AD8310_ logarithmic amplifier from Analog Devices. In the first iteration of the design, we are building a standalone detector board which accepts an input signal and provides an output proportional to the logarithm of the signal's amplitude, to then be supplied to an analog-to-digital converter.
+
+.. _AD8310: http://www.analog.com/static/imported-files/data_sheets/AD8310.pdf
+
+Description
+===========
+
+This very simple board holds the AD8310 logarithmic amplifier, and minimal support circuitry.
+
+Input
+-----
+
+Input is from a 50-ohm SMA connector. This jack is connected differentially, with a 4.7-ohm resistor between its shield and ground, to preemptively eliminate any ground loops which could affect the signal; this is recommended by Analog Devices in the datasheet (page 14 / figure 28). This is possible because the AD8310 has true differential inputs.
+
+The termination resistance is 53.6 ohms in parallel with 2.2 kOhms. This is in parallel with the input impedance of the AD8310, yielding an equivalent impedance of ``1/( 1/53.6 + 1/2.2k + 1/1k ) ~= 49.7``. Using one single resistor of value 52.6 would give almost exactly the same impedance, but both 53.6 and 2.2k were already in use on another board. This keeps our parts list short and simplifies the build. The error on this impedance is ``-0.55%``.
+
+It is possible to supply a signal to the AD8310 using direct coupling, but the device is extremely sensitive to offsets, making this unnecessarily difficult. Capacitive coupling was used instead. A value of 680 nF was selected, which when combined with the 1 kOhm input impedance of the AD8310 yields a cutoff frequency of ``1/(2 pi (680 nF) (1 kOhm)) ~= 234 Hz``, well below our lower limit of ``1 kHz``. There will still be some amplitude error at the lowest end, but this will be software compensated.
+
+For coupling capacitors, we selected `TDK C2012JB1E684K125AA`_. This has a minimal (± 2%) DC bias error at the approximately 3V bias it will experience. Given the impedance-vs-frequency plot of the device, it should be sufficient by itself all the way to 200 MHz (this is past its self-resonant point, but the magnitude of the impedance remains under 1 ohm); a high-frequency 10 nF, size 0402 capacitor was placed in parallel anyway to ensure good high-frequency response. This gives a worst-case gain error of -230 mdB at 1 kHz, and no worse than -70 mdB from 10 kHz to 200 MHz. 
+
+.. _`TDK C2012JB1E684K125AA`: http://product.tdk.com/capacitor/mlcc/en/documents/C2012JB1E684K125AA.pdf
