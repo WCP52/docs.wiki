@@ -31,3 +31,8 @@ Bandwidth Limiting
 The output bandwidth of the AD8310 is nominally 25 MHz (page 18); this may be set lower by attaching a capacitor between the ``BFIN`` pin and ground, according to eqn. 11 from pg. 18: ``Cfilt = 1/( 2 pi 3kOhm BW ) - 2.1 pF``. Our digital-to-analog converter samples at 1 MHz; a capacitor of 220 pF gives a bandwidth of 239 kHz, putting the input bandwidth at just above half the Nyquist rate. We do not require more margin below Nyquist, as we do not need to sample the signal waveform accurately; we only require an accurate average amplitude.
 
 It would be possible to select a huge capacitor which places the bandwidth outside our operating frequency range. For example, 1 uF would yield an output bandwidth of 53 Hz. However, this would severely limit the settling time, which would make high-frequency measurements just as slow as low-frequency ones. This is unnecessary, because as long as the A/D converter can sample the signal, we can use software averaging to add a frequency-dependent cutoff.
+
+Power Supply
+------------
+
+The AD8310 requires a single rail between 2.7 V and 5.5 V, and draws about 8 mA. We opted to use a 5 V rail, which is likely to be present in the final design. We filtered this using a ferrite bead, and added a 49.9 ohm resistor (already in our bill of materials) to augment the filtering at low frequencies. This will drop approximately 400 mV at the 8 mA operating current, giving a supply voltage of 4.6 V.
