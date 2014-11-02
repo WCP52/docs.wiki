@@ -4,6 +4,7 @@ WCP-52: Gain/Phase Analyzer
 Prototype Boards
 ----------------
 Synthesizer_
+
 Detector_
 
 .. _Synthesizer: https://github.com/WCP52/docs/wiki/Synthesizer-Prototype
