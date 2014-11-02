@@ -19,3 +19,15 @@ It is possible to supply a signal to the AD8310 using direct coupling, but the d
 For coupling capacitors, we selected `TDK C2012JB1E684K125AA`_. This has a minimal (± 2%) DC bias error at the approximately 3V bias it will experience. Given the impedance-vs-frequency plot of the device, it should be sufficient by itself all the way to 200 MHz (this is past its self-resonant point, but the magnitude of the impedance remains under 1 ohm); a high-frequency 10 nF, size 0402 capacitor was placed in parallel anyway to ensure good high-frequency response. This gives a worst-case gain error of -230 mdB at 1 kHz, and no worse than -70 mdB from 10 kHz to 200 MHz. 
 
 .. _`TDK C2012JB1E684K125AA`: http://product.tdk.com/capacitor/mlcc/en/documents/C2012JB1E684K125AA.pdf
+
+Offset Filtering
+----------------
+
+Due to its very high gain (86 dB -- datasheet pg. 9), the AD8310 is very sensitive to offset. An offset of even 1 mV, for example, is equivalent to (and drowns out) a signal amplitude of -30 dBV. This requires a closed-loop offset correction. This correction is built into the chip; its corner frequency is by default 2 MHz, and may be set lower by attaching a capacitor between the ``OFLT`` pin and ground, according to eqn. 12 from pg. 18: ``fc = 1/( 5250 pi Coflt )``. A 330 nF capacitor yields a corner frequency of 184 Hz, preventing our 1 kHz minimum frequency from being 'corrected' as an offset.
+
+Bandwidth Limiting
+------------------
+
+The output bandwidth of the AD8310 is nominally 25 MHz (page 18); this may be set lower by attaching a capacitor between the ``BFIN`` pin and ground, according to eqn. 11 from pg. 18: ``Cfilt = 1/( 2 pi 3kOhm BW ) - 2.1 pF``. Our digital-to-analog converter samples at 1 MHz; a capacitor of 220 pF gives a bandwidth of 239 kHz, putting the input bandwidth at just above half the Nyquist rate. We do not require more margin below Nyquist, as we do not need to sample the signal waveform accurately; we only require an accurate average amplitude.
+
+It would be possible to select a huge capacitor which places the bandwidth outside our operating frequency range. For example, 1 uF would yield an output bandwidth of 53 Hz. However, this would severely limit the settling time, which would make high-frequency measurements just as slow as low-frequency ones. This is unnecessary, because as long as the A/D converter can sample the signal, we can use software averaging to add a frequency-dependent cutoff.
