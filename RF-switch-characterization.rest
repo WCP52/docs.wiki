@@ -29,7 +29,7 @@ unusually good at low frequencies: above 60 dB within our range.
 Because of the unconventional application, we had to properly test the switch
 under two conditions: low frequency, and high amplitude. The following are
 oscilloscope plots of the switch output when switched 'on' and fed 1 kHz
-sinusoids at varying frequencies; FFTs are included to show distortion:
+sinusoids at varying amplitudes; FFTs are included to show distortion:
 
 .. figure::
     https://raw.githubusercontent.com/wiki/WCP52/docs/images/rfswitch/test_1khz_500mVrms_on.png
