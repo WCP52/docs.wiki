@@ -32,7 +32,7 @@ oscilloscope plots of the switch output when switched 'on' and fed 1 kHz
 sinusoids at varying frequencies; FFTs are included to show distortion:
 
 .. figure::
-    images/rfswitch/test_1kHz_500mVrms_on.png
+    https://raw.githubusercontent.com/wiki/WCP52/docs/images/rfswitch/test_1khz_500mVrms_on.png
     :alt: 500 mV rms, 1 kHz
 
 `1 V rms`_
@@ -40,11 +40,11 @@ sinusoids at varying frequencies; FFTs are included to show distortion:
 `1.5 V rms`_
 
 .. figure::
-    images/rfswitch/test_1kHz_2Vrms_on.png
+    https://raw.githubusercontent.com/wiki/WCP52/docs/images/rfswitch/test_1khz_2Vrms_on.png
     :alt: 2 V rms, 1 kHz
 
-.. _`1 V rms`: images/rfswitch/test_1kHz_1Vrms_on.png
-.. _`1.5 V rms`: images/rfswitch/test_1kHz_1V5rms_on.png
+.. _`1 V rms`: https://raw.githubusercontent.com/wiki/WCP52/docs/images/rfswitch/test_1khz_1Vrms_on.png
+.. _`1.5 V rms`: https://raw.githubusercontent.com/wiki/WCP52/docs/images/rfswitch/test_1khz_1V5rms_on.png
 
 With the switch 'off', output waveforms could not be detected by our equipment,
 even at the full 2 V rms input amplitude. Detecting these would likely require
