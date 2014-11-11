@@ -26,6 +26,10 @@ unusually good at low frequencies: above 60 dB within our range.
 
 .. _MASWSS0162: http://cdn.macom.com/datasheets/MASWSS0162.pdf
 
+.. figure::
+    https://raw.githubusercontent.com/wiki/WCP52/docs/images/rfswitch/masws-schematic.png
+    :alt: MASWSS0162 internal schematic
+
 Because of the unconventional application, we had to properly test the switch
 under two conditions: low frequency, and high amplitude. The following are
 oscilloscope plots of the switch output when switched 'on' and fed 1 kHz
