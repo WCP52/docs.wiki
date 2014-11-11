@@ -89,7 +89,20 @@ Filter
 ------
 
 The detector is sensitive well above the frequencies with which we are concerned,
-so a low-pass filter was used to block everything above 300 MHz.
+so a low-pass filter was used to block everything above 300 MHz. The
+free `AADE Filter Design and Analysis`_ package from Almost All Digital Electronics
+was used to design a Chebyshev filter (sharp cutoff; passband ripple can be compensated
+in software) that gives a good response:
+
+.. _`AADE Filter Design and Analysis`: http://www.aade.com/filter.htm
+
+.. figure::
+    https://raw.githubusercontent.com/wiki/WCP52/docs/images/input/aade-vig.png
+    :target: https://raw.githubusercontent.com/wiki/WCP52/docs/images/input/aade.png
+    :alt: Voltage insertion gain
+
+The red areas around the curve represent a Monte Carlo analysis assuming 1% capacitor
+tolerance and 2% inductor tolerance.
 
 Detector
 --------
