@@ -127,8 +127,7 @@ magnitude of the impedance remains under 1 ohm); a high-frequency 10 nF, size
 response. This gives a worst-case gain error of -230 mdB at 1 kHz, and no worse
 than -70 mdB from 10 kHz to 200 MHz. 
 
-.. _`TDK C2012JB1E684K125AA`:
-http://product.tdk.com/capacitor/mlcc/en/documents/C2012JB1E684K125AA.pdf
+.. _`TDK C2012JB1E684K125AA`: http://product.tdk.com/capacitor/mlcc/en/documents/C2012JB1E684K125AA.pdf
 
 Detector Offset Filtering
 `````````````````````````
