@@ -5,10 +5,10 @@ Prototype Boards
 ----------------
 Synthesizer_
 
-Detector_
+Frontend_
 
 .. _Synthesizer: https://github.com/WCP52/docs/wiki/Synthesizer-Prototype
-.. _Detector: https://github.com/WCP52/docs/wiki/Detector-Prototype
+.. _Frontend: https://github.com/WCP52/docs/wiki/Frontend-Prototype
 
 Budget
 ------
