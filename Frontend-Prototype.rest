@@ -19,6 +19,10 @@ power combiner and filter. After that, a power combiner adds in a variable phase
 reference, which allows the system to measure the input signal's phase, and a
 filter cuts the signal off at 300 MHz.
 
+The filtered signal then passes into a logarithmic detector with integrated
+lowpass filter, which presents a voltage proportional to the logarithm of the
+input amplitude to the microcontroller.
+
 Renders
 =======
 
