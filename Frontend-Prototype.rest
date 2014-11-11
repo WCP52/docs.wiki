@@ -1,3 +1,7 @@
+Git repository: `WCP52/input_frontend`_
+
+.. _`WCP52/input_frontend`: https://github.com/WCP52/input_frontend
+
 Our input frontend must take the signals from the front-panel input connectors
 and present them in a form which can be directly sampled by the
 microcontroller's analog-to-digital converter.
