@@ -42,6 +42,37 @@ Layer renders: top_, inner2_, inner3_, bottom_
 .. image:: https://raw.githubusercontent.com/WCP52/input_frontend/master/pcb/renders/schematic_small.png
     :target: https://github.com/WCP52/input_frontend/blob/master/pcb/renders/schematic.pdf?raw=true
 
+Characteristics
+===============
+
+The circuit has not yet been built; these measurements are taken from simulation.
+
+Insertion gain of entire frontend (not including source termination):
+
+.. figure::
+    https://raw.githubusercontent.com/wiki/WCP52/docs/images/input/input-vig.png
+    :alt: Voltage insertion gain
+
+Insertion gain of entire frontend inside passband:
+
+.. figure::
+    https://raw.githubusercontent.com/wiki/WCP52/docs/images/input/input-vig-passband.png
+    :alt: Voltage insertion gain, passband
+
+Theoretical VSWR of input (accounting for package capacitances and inductances,
+not accounting for layout):
+
+.. figure::
+    https://raw.githubusercontent.com/wiki/WCP52/docs/images/input/input-vswr.png
+    :alt: VSWR
+
+Isolation from phase reference power combiner, as seen at input:
+
+.. figure::
+    https://raw.githubusercontent.com/wiki/WCP52/docs/images/input/input-isol.png
+    :alt: Isolation, power combiner to input
+
+
 Description
 ===========
 
