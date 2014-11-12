@@ -1,0 +1,54 @@
+For an introduction on VSWR, see `Microwaves101`_.
+
+.. _`Microwaves101`: http://www.microwaves101.com/encyclopedias/vswr
+
+Measuring the VSWR of our input frontend circuit can give an indication of how
+much reflected power from each input will affect the behavior of the DUT.
+It's not always useful or meaningful to measure VSWR in a SPICE simulator like
+LTspice, because it's so often layout dependent - but in specific cases like
+characterizing our input frontend design, it can be useful. Our input frontend
+circuit had full parasitics specified for all devices, reducing most VSWR error
+to impedance mismatch in the connections and on-board transmission lines. 
+
+VSWR can be calculated from a complex impedance; the first step is to *get* the
+complex impedance. That's easy: just divide the input voltage by the input
+current; both of these are complex when performing AC analysis.
+
+The next step is to compute the reflection coefficient. This is the amplitude
+of a reflection, relative to the amplitude of the original wave before it was
+reflected. The reflection coefficient of an impedance continuity can be
+computed like this:
+
+.. image:: http://latex.codecogs.com/gif.latex?%5CGamma%3D%5Cfrac%7BZ-Z_0%7D%7BZ&plus;Z_0%7D
+
+Where Z is the actual complex impedance as seen as the input, and Z\ :sub:`0` is
+the characteristic impedance of the system. The characteristic impedance of
+our system is specified to be 50 ohms.
+
+Once the reflection coefficient has been computed, the VSWR can be computed
+from it:
+
+.. image:: http://latex.codecogs.com/gif.latex?%5Cmathrm%7BVSWR%7D%20%3D%20%5Cfrac%7B1&plus;%7C%5CGamma%7C%7D%7B1-%7C%5CGamma%7C%7D
+
+Computing in LTspice
+====================
+
+In LTspice, these two functions (reflection coefficient and VSWR) can be
+added as plot functions, by adding the following definitions in the plot definitions
+file:
+
+::
+
+    .func RefCoeff(z,z0) {(z-z0)/(z+z0)}
+    .func VSWR(rc) {(1+abs(rc))/(1-abs(rc))}
+
+Now, given an input source ``V1`` and an input voltage (after the source
+termination) ``input``, the VSWR can be plotted as
+
+::
+
+    VSWR(RefCoeff(-V(input)/I(V1), 50))
+
+Negating the impedance accounts for the fact that ``I(V1)`` is the current
+*into* the source, not the current *out of* the source.
+

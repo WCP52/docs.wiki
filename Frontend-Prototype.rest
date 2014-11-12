@@ -60,7 +60,10 @@ Insertion gain of entire frontend inside passband:
     :alt: Voltage insertion gain, passband
 
 Theoretical VSWR of input (accounting for package capacitances and inductances,
-not accounting for layout):
+not accounting for layout). See VSWR_ on Microwaves101, and `VSWR in LTspice`_.
+
+.. _VSWR: http://www.microwaves101.com/encyclopedias/vswr
+.. _`VSWR in LTspice`: https://github.com/WCP52/docs/wiki/VSWR-in-LTspice
 
 .. figure::
     https://raw.githubusercontent.com/wiki/WCP52/docs/images/input/input-vswr.png
