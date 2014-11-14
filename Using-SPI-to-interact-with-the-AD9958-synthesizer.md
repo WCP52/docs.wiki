@@ -37,11 +37,14 @@ This project is going to use two DDRS.  One is to send a sweep of frequencies th
    - set Rising Delta Word (addr 0x08) and Falling Delta Word (addr 0x09)
       - df = (RDW/2^32) * SYSCLK (Hz)
    - set Rising Sweep and Falling Sweep Ramp Rate Word (addr 0x07)
+      - dt = (RSRR)*(4/SYSCLK)
       - [15:8] for FSRR
       - [7:0] for RSRR
+4. Enable editing of channel 0 only
+5. Set Channel Frequency Tuning Word (addr 0x04)
    
    
 
 ### Controlling the linear sweep
-   Done using the profile pins in Function Register 1 at address 0x01, bits [14:12] ... more on this later. I'm tired
+   Done using the profile pins in Function Register 1 at address 0x01, bits [14:12] ... more on this later.
  
