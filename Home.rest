@@ -33,8 +33,8 @@ Schedule
 
 .. image:: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/renders/fall-gantt-simple.png
     :target: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/renders/fall-gantt.pdf
-.. image:: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-spring-small.png
-    :target: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-spring-large.png
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/renders/spring-gantt-simple.png
+    :target: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/renders/spring-gantt.pdf
 
 Click images for expanded view.
 
