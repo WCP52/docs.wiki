@@ -31,8 +31,8 @@ Misc/re-spins                     $0               $100                $100
 Schedule
 --------
 
-.. image:: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-fall-small.png
-    :target: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-fall-large.png
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/renders/fall-gantt-simple.png
+    :target: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/renders/fall-gantt.pdf
 .. image:: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-spring-small.png
     :target: https://raw.githubusercontent.com/WCP52/docs/master/gantt-charts/gantt-spring-large.png
 
