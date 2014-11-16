@@ -32,10 +32,31 @@ First we need to do some initial configuration to the synthesizer chip.
    1. Send instruction byte to write to addr 0x00: cmd = 0x80
    2. Turn on LSB mode: cmd = 0x01
    3. Send IO Update
-2. Set the multiplier for the sysclk so that we have a 500MHz clock.  This is done by manipulating special function register 1.  The VCO gain control bit [23] must be set high and PLL divider ratio [22:18] is set to decimal 20.
-   1. Send instruction byte to write to addr 0x01: cmd = 0x01
-   2. Set VCO gain control to 1 and PLL divider ratio to decimal 20: cmd = D00000
-   3. Send IO update.
+#. Configure function register 1:
+   - Bit 23: VCO gain control: b1 for 500 MHz clock
+   - Bits 22:18: PLL divide ratio: 20 for 500 MHz clock
+   - Bits 17:16: PLL charge pump control: b00 for default 75uA
+   - Bits 14:12: Profile pin configuration: b000 (not used)
+   - Bits 11:10: Ramp-up/ramp-down: b00: disabled
+   - Bits 9:8: Modulation level: b00 (not used)
+   - Bit 7: Reference clock input power-down: b0: enable
+   - Bit 6: External power-down mode: b0: fast recovery mode/default
+   - Bit 5: SYNC_CLK: b0: enabled
+   - Bit 4: DAC reference power-down: b0: DAC ref enabled
+   - Bit 1: Manual hardware sync: b0: disabled
+   - Bit 0: Manual software sync: b0: disabled
+#. Send IO update
+#. Configure function register 2:
+   - Bit 15: All channels autoclear sweep accumulator: b0: no
+   - Bit 14: All channels clear sweep accumulator: b0: no
+   - Bit 13: All channels autoclear phase accumulator: b0: no
+   - Bit 12: All channels clear phase accumulator: b0: no
+   - Bit 7: Auto sync enable: b0
+   - Bit 6: Multidevice sync master enable: b0
+   - Bit 5: Multidevice sync status: b0
+   - bit 4: Multidevice sync mask: b0
+   - Bits 1:0: System clock offset: b0
+#. Send IO update
 
 Now we can set a frequency tuning word.  For this example, I will use channel 0.  For channel 1, just change the CSR write (addr 0x00) from 0x41 to 0x81
 
