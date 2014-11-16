@@ -34,7 +34,7 @@ First we need to do some initial configuration to the synthesizer chip.
    2. Turn on LSB mode: cmd = 0x01
    3. Send IO Update
 
-#. Configure function register 1:
+2. Configure function register 1:
 
    - Bit 23: VCO gain control: b1 for 500 MHz clock
    - Bits 22:18: PLL divide ratio: 20 for 500 MHz clock
@@ -49,8 +49,8 @@ First we need to do some initial configuration to the synthesizer chip.
    - Bit 1: Manual hardware sync: b0: disabled
    - Bit 0: Manual software sync: b0: disabled
 
-#. Send IO update
-#. Configure function register 2:
+3. Send IO update
+4. Configure function register 2:
 
    - Bit 15: All channels autoclear sweep accumulator: b0: no
    - Bit 14: All channels clear sweep accumulator: b0: no
@@ -62,7 +62,7 @@ First we need to do some initial configuration to the synthesizer chip.
    - bit 4: Multidevice sync mask: b0
    - Bits 1:0: System clock offset: b0
 
-#. Send IO update
+5. Send IO update
 
 Now we can set a frequency tuning word.  For this example, I will use channel 0.  For channel 1, just change the CSR write (addr 0x00) from 0x41 to 0x81
 
