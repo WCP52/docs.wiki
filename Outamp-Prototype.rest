@@ -19,6 +19,13 @@ voltage) for the first stage.
 .. _THS3001: http://www.ti.com/product/ths3001
 .. _AD8000: http://www.analog.com/en/high-speed-op-amps/current-feedback-amplifiers/ad8000/products/product.html
 
+The synthesizer allows amplitude control, but this control is applied at the
+digital stage, resulting in a loss of DAC resolution. To get more range at
+full resolution, we included a MAADSS0008_ switchable 15 dB attenuator in the
+output amplifier's signal path.
+
+.. _MAADSS0008: http://cdn.macom.com/datasheets/MAADSS0008.pdf
+
 Renders
 =======
 
