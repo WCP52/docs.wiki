@@ -21,30 +21,32 @@
    - In AD9958's protocol, we must send a number of bits equal to the size of the register.  So, if the datasheet specifies that the register is 32 bytes, we should send all 32 bytes in this communication.
    - If we fail to send all the bytes that AD9958 is expecting, it will wait for them.  On our next transmission, we may believe that we are sending an instruction byte, but in fact, AD9958 is reading data to the same register as before.
 4. Once AD9958 receives all of the necessary bytes, it expects the next transfer to be an instruction byte.
+5. In order to move data from the i/o buffer to the synthesizer's internal registers, we must send an IO update.  This is done by setting the IO Update pin on the synthesizer high for 4 period of the chip's sysclk.
 
 ### What we need to do
-This project is going to use two DDRS.  One is to send a sweep of frequencies that is sent to the DUT.  The other is used as a reference for phase.  In order to do this, we activate only one channel at a time and send the necessary data.
+This project is going to use two DDRs.  One is to send a sweep of frequencies to the DUT, but, since we need to sample at each frequency, the microcontroller will do the sweep.  The other is used as a reference for phase.  In order to do this, we activate only one channel at a time and send the necessary data.
 
-1. Enable editing of channel 1 only
-   1. Send instruction byte = 10000000
-   2. Send data = 1000000
-2. Enable linear sweep - set bits 32 and 14 in Channel Function register (addr 0x03)
-   1. Send instruction byte = 10000011
-   2. Send data = 0x804302
-3. Set linear sweep  
-   - set start points in Channel Frequency Tuning Word 0 (addr 0x04)
-   - set end point in Channel Word 1 (addr 0x0A)
-   - set Rising Delta Word (addr 0x08) and Falling Delta Word (addr 0x09)
-      - df = (RDW/2^32) * SYSCLK (Hz)
-   - set Rising Sweep and Falling Sweep Ramp Rate Word (addr 0x07)
-      - dt = (RSRR)*(4/SYSCLK)
-      - [15:8] for FSRR
-      - [7:0] for RSRR
-4. Enable editing of channel 0 only
-5. Set Channel Frequency Tuning Word (addr 0x04)
-   
-   
+First we need to do some initial configuration to the synthesizer chip.
 
-### Controlling the linear sweep
-   Done using the profile pins in Function Register 1 at address 0x01, bits [14:12] ... more on this later.
+1. Set the chip to LSB first mode.
+   1. Send instruction byte to write to addr 0x00: cmd = 0x80
+   2. Turn on LSB mode: cmd = 0x01
+   3. Send IO Update
+2. Set the multiplier for the sysclk so that we have a 500MHz clock.  This is done by manipulating special function register 1.  The VCO gain control bit [23] must be set high and PLL divider ratio [22:18] is set to decimal 20.
+   1. Send instruction byte to write to addr 0x01: cmd = 0x01
+   2. Set VCO gain control to 1 and PLL divider ratio to decimal 20: cmd = D00000
+   3. Send IO update.
+
+Now we can set a frequency tuning word.  For this example, I will use channel 0.  For channel 1, just change the CSR write (addr 0x00) from 0x41 to 0x81
+
+1. Enable editing of channel 0 only
+   1. Send instruction byte to write addr 0x00: cmd = 0x80
+   2. Enable channel 0 only: cmd = 0x41
+2. Set Frequency Tuning word in CFTW0 (addr 0x04)
+   1. Send instruction byte to write addr 0x04: cmd = 0x84
+   2. Set frequency tuning word where 
+      - fout = ((FTW)(fs))/(2^32)
+         - fs = 500 Mhz
+      - suppose we want a frequency of 100 Mhz, then we send 0x33333333
+3. Send IO Update
  
