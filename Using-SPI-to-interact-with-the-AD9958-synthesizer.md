@@ -29,10 +29,13 @@ This project is going to use two DDRs.  One is to send a sweep of frequencies to
 First we need to do some initial configuration to the synthesizer chip.
 
 1. Set the chip to LSB first mode.
+
    1. Send instruction byte to write to addr 0x00: cmd = 0x80
    2. Turn on LSB mode: cmd = 0x01
    3. Send IO Update
+
 #. Configure function register 1:
+
    - Bit 23: VCO gain control: b1 for 500 MHz clock
    - Bits 22:18: PLL divide ratio: 20 for 500 MHz clock
    - Bits 17:16: PLL charge pump control: b00 for default 75uA
@@ -45,8 +48,10 @@ First we need to do some initial configuration to the synthesizer chip.
    - Bit 4: DAC reference power-down: b0: DAC ref enabled
    - Bit 1: Manual hardware sync: b0: disabled
    - Bit 0: Manual software sync: b0: disabled
+
 #. Send IO update
 #. Configure function register 2:
+
    - Bit 15: All channels autoclear sweep accumulator: b0: no
    - Bit 14: All channels clear sweep accumulator: b0: no
    - Bit 13: All channels autoclear phase accumulator: b0: no
@@ -56,6 +61,7 @@ First we need to do some initial configuration to the synthesizer chip.
    - Bit 5: Multidevice sync status: b0
    - bit 4: Multidevice sync mask: b0
    - Bits 1:0: System clock offset: b0
+
 #. Send IO update
 
 Now we can set a frequency tuning word.  For this example, I will use channel 0.  For channel 1, just change the CSR write (addr 0x00) from 0x41 to 0x81
