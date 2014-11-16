@@ -1,0 +1,40 @@
+Git repository: `WCP52/outputamp`_
+
+.. _`WCP52/outputamp`: https://github.com/WCP52/outputamp
+
+Out output amplifier must take small signals, at -8.5 dBm as they arrive from
+the synthesizer, and output the full 15 dBm signal. For design margin, a
+16.5 dBm output amplitude is assumed. This gives a required gain of 25 dB.
+An additional 6 dB gain is requiredto compensate for the insertion loss of the
+termination, giving a total required gain of 31 dB.
+
+A gain of 31 dB from 1 kHz (practically DC) to 150 MHz is difficult to achieve,
+particularly with the very large absolute amplitude of 21 dBm at the output.
+We chose to use two gain stages of 15.5 dB each. The final stage is a
+THS3001_ operational amplifier, as it supports the high slew rate, high voltage
+and high output current required. This is a very expensive amplifier, though,
+so we used the AD8000_ (similar specifiations, but with a lower maximum supply
+voltage) for the first stage.
+
+.. _THS3001: http://www.ti.com/product/ths3001
+.. _AD8000: http://www.analog.com/en/high-speed-op-amps/current-feedback-amplifiers/ad8000/products/product.html
+
+Renders
+=======
+
+.. image:: https://raw.githubusercontent.com/WCP52/outputamp/master/pcb/renders/render_2l_small.png
+    :target: https://raw.githubusercontent.com/WCP52/outputamp/master/pcb/renders/render_2l.png
+
+Layer renders: top_, inner2_, inner3_, bottom_
+
+.. _top: https://raw.githubusercontent.com/WCP52/outputamp/master/pcb/renders/render_lyr1.png
+.. _inner2: https://raw.githubusercontent.com/WCP52/outputamp/master/pcb/renders/render_lyr2.png
+.. _inner3: https://raw.githubusercontent.com/WCP52/outputamp/master/pcb/renders/render_lyr3.png
+.. _bottom: https://raw.githubusercontent.com/WCP52/outputamp/master/pcb/renders/render_lyr4.png
+
+.. image:: https://raw.githubusercontent.com/WCP52/outputamp/master/pcb/renders/render_3d_small.png
+    :target: https://raw.githubusercontent.com/WCP52/outputamp/master/pcb/renders/render_3d.png
+
+.. image:: https://raw.githubusercontent.com/WCP52/outputamp/master/pcb/renders/schematic_small.png
+    :target: https://github.com/WCP52/outputamp/blob/master/pcb/renders/schematic.pdf?raw=true
+
