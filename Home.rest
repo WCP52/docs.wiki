@@ -17,15 +17,14 @@ Budget
 Item                              Expended  Actual Estimate to Compl.  Estimate at Compl.
 ================================= ========= ====== =================== ==================
 Synthesizer prototype and parts   $60       $60    $0                  $60
-Input prototype and parts         $0               $40                 $40
-Detector prototype and parts      $0               $50                 $50
-Output amplifier proto. and parts $0               $50                 $50
+Input prototype and parts         $23       $23    $67                 $90
+Output amplifier proto. and parts $17       $17    $33                 $50
 Power supply proto. and parts     $0               $20                 $20
 Final PCB and parts               $0               $120                $120
 Enclosure                         $0               $30                 $30
 Misc/re-spins                     $0               $100                $100
 --------------------------------- --------- ------ ------------------- ------------------
-**Total**                         $60       $60    $410                $470
+**Total**                         $100      $100   $370                $470
 ================================= ========= ====== =================== ==================
 
 Schedule
