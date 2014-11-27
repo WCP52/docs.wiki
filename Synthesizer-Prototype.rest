@@ -63,3 +63,23 @@ The output signal at this stage is still small, and needs to be shifted to near 
 This amplifier directly drives 50-ohm SMA outputs.
 
 A slightly better signal purity was achieved in simulation by adding a 2.2k resistor from the op-amps' outputs to the -5V rail. This offsets the positive bias from the 1.8V-terminated transmission line, presenting a symmetric load to the output.
+
+Testing
+=======
+
+Once PCBs and parts were delivered, and the synthesizer prototype was built, we
+tested the board. After some minor, ever so slightly horribly irritating issues
+involving misunderstanding the protocol, we got the synthesizer to output a
+waveform.
+
+.. figure::
+    https://raw.githubusercontent.com/WCP52/synthesizer/master/testing/1khz.png
+    :alt: 1 kHz waveform
+
+`1 MHz <https://raw.githubusercontent.com/WCP52/synthesizer/master/testing/1Mhz.png>`_
+
+`100 MHz <https://raw.githubusercontent.com/WCP52/synthesizer/master/testing/100Mhz.png>`_
+
+`150 MHz <https://raw.githubusercontent.com/WCP52/synthesizer/master/testing/150Mhz.png>`_
+
+
