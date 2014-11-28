@@ -17,7 +17,8 @@ allowing smaller parts to be used at a slight cost of efficiency), and a PPTC
 current limiting thermistor was added for short circuit protection. Here is the
 circuit diagram as we built it:
 
-(* schematic *)
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/proto-dcdc/renders/schem-p5v.png
+    :target: https://github.com/WCP52/docs/raw/master/proto-dcdc/renders/schem-p5v.pdf
 
 Here is an oscilloscope capture of the switching node (channel 1, labeled
 "Switching Node" on the schematic), which is filtered to give the output
@@ -25,7 +26,7 @@ voltage, and the base of the regulator/oscillator transistor (channel 2,
 labeled "Base" on the schematic), which sets the output voltage and carries the
 oscillator's positive feedback.
 
-(* swnode/base *)
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/proto-dcdc/swnode_and_base.png
 
 This capture was taken under an 83 mA test load.
 
@@ -38,7 +39,8 @@ semiconductor with N-type and vice versa (obviously, polarized components like
 electrolytic capacitors must also be flipped). Here is the circuit diagram as
 we built it:
 
-(* schematic *)
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/proto-dcdc/renders/schem-n5v.png
+    :target: https://github.com/WCP52/docs/raw/master/proto-dcdc/renders/schem-n5v.pdf
 
 Performance was identical to the +5V regulator.
 
@@ -53,7 +55,8 @@ limiter was used: a sense resistor causes an additional transistor to abort the
 switching cycle early when the inductor's current reaches a limit. Here is the
 circuit diagram as we built it:
 
-(* schematic *)
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/proto-dcdc/renders/schem-p3v3.png
+    :target: https://github.com/WCP52/docs/raw/master/proto-dcdc/renders/schem-p3v3.pdf
 
 The initial load of the synthesizer board, before the PLL has been enabled, is
 about 50 mA. At this load current, the DC-DC converter runs in discontinuous
@@ -64,14 +67,16 @@ by the switching transistor), then falls to -0.5V (driven by the switching diode
 then returns to the output voltage (ringing in damped resonance with the output
 capacitor).
 
-(* inductor current *) (* swnode *)
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/proto-dcdc/3v3-discontinuous-iL.png
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/proto-dcdc/swnode-discontinuous.png
 
 Normally, it would be desirable to add additional damping to the circuit to
 prevent that ringing, which could inject noise into the load circuit. However,
 as soon as the PLL is activated (and it will always be active during system
 operation), the DC-DC converter switches to continuous mode:
 
-(* inductor  current *) (* swnode *)
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/proto-dcdc/3v3-continuous-iL.png
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/proto-dcdc/swnode-continuous.png
 
 Now, the current through the inductor never falls to zero, and the ringing
 never occurs.
@@ -84,4 +89,5 @@ to above the desired level briefly. This can damage circuits if not controlled.
 Here is a plot of the startup of the +3.3V regulator. It rises smoothly from 0 V
 to 3.3 V in 5.9 ms; no overshoot is visible:
 
-(* startup from short *)
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/proto-dcdc/startup-from-short.png
+
