@@ -42,6 +42,11 @@ we built it:
 .. image:: https://raw.githubusercontent.com/WCP52/docs/master/proto-dcdc/renders/schem-n5v.png
     :target: https://github.com/WCP52/docs/raw/master/proto-dcdc/renders/schem-n5v.pdf
 
+This is the prototype, built with through-hole components on raw copper-clad
+FR4:
+
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/proto-dcdc/photo-n5v.jpg
+
 Performance was identical to the +5V regulator.
 
 +3.3V regulator
@@ -57,6 +62,11 @@ circuit diagram as we built it:
 
 .. image:: https://raw.githubusercontent.com/WCP52/docs/master/proto-dcdc/renders/schem-p3v3.png
     :target: https://github.com/WCP52/docs/raw/master/proto-dcdc/renders/schem-p3v3.pdf
+
+This is the prototype, built with through-hole components on raw copper-clad
+FR4:
+
+.. image:: https://raw.githubusercontent.com/WCP52/docs/master/proto-dcdc/photo-p3v3.jpg
 
 The initial load of the synthesizer board, before the PLL has been enabled, is
 about 50 mA. At this load current, the DC-DC converter runs in discontinuous
