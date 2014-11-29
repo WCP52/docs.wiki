@@ -3,12 +3,13 @@ WCP-52: Gain/Phase Analyzer
 
 Prototype Boards
 ----------------
-Synthesizer_
+`Synthesizer <https://github.com/WCP52/docs/wiki/Synthesizer-Prototype>`_
 
-Frontend_
+`Frontend <https://github.com/WCP52/docs/wiki/Frontend-Prototype>`_
 
-.. _Synthesizer: https://github.com/WCP52/docs/wiki/Synthesizer-Prototype
-.. _Frontend: https://github.com/WCP52/docs/wiki/Frontend-Prototype
+`Output Amplifier <https://github.com/WCP52/docs/wiki/Outamp-Prototype>`_
+
+`Power Supply <https://github.com/WCP52/docs/wiki/Prototype-PSU>`_
 
 Budget
 ------
