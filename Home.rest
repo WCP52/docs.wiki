@@ -21,11 +21,11 @@ Synthesizer prototype and parts   $60       $60    $0                  $60
 Input prototype and parts         $70       $70    $0                  $70
 Output amplifier proto. and parts $91       $91    $0                  $66
 Power supply proto. and parts     $0               $0                  $0 
-Final PCB and parts               $0               $120                $120
+Final PCB and parts               $70       $70    $50                 $120
 Enclosure                         $0               $30                 $30
 Misc/re-spins                     $0               $100                $100
 --------------------------------- --------- ------ ------------------- ------------------
-**Total**                         $221      $221   $250                $471
+**Total**                         $221      $291   $180                $471
 ================================= ========= ====== =================== ==================
 
 Schedule
