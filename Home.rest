@@ -22,10 +22,10 @@ Input prototype and parts         $70       $70    $0                  $70
 Output amplifier proto. and parts $91       $91    $0                  $91
 Power supply proto. and parts     $0               $0                  $0 
 Final PCB and parts               $210      $210   $0                  $210
-Enclosure                         $0               $20                 $20
+Enclosure                         $21       $21    $0                  $21
 Misc                              $0               $35                 $35
 --------------------------------- --------- ------ ------------------- ------------------
-**Total**                         $431      $431   $55                 $486
+**Total**                         $452      $452   $35                 $487
 ================================= ========= ====== =================== ==================
 
 Schedule
